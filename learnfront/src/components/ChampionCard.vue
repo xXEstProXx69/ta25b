@@ -1,45 +1,54 @@
-<script setup>
-const props =defineProps(['champion']);
 
-const splash = "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/" + props.champion.id + "_0.jpg";
+<script setup>
+const props = defineProps(['champion']);
+
+const splash =
+    'https://ddragon.leagueoflegends.com/cdn/img/champion/splash/' +
+    props.champion.id +
+    '_0.jpg';
 </script>
+
 <template>
     <div class="card">
         <header class="card-header">
-            <p class="card-header-title">{{ champion.name }}</p>
+            <p class="card-header-title">
+                {{ champion.name }}
+            </p>
         </header>
+
         <div class="card-image">
             <figure class="image is-4by3">
-                <img :src="splash" alt="Placeholder image" />
+                <img :src="splash" :alt="champion.name" />
             </figure>
         </div>
+
         <div class="card-content">
             <div class="content">
-                <table>
+                <table class="table is-fullwidth">
                     <tbody>
                         <tr>
-                            <th>name</th>
-                            <td>{{ champion.name }}</td>
-                        </tr>
-                        <tr>
-                            <th>title</th>
+                            <th>Title</th>
                             <td>{{ champion.title }}</td>
                         </tr>
                         <tr>
-                            <th>genre</th>
-                            <td>{{ champion.genre }}</td>
+                            <th>Role</th>
+                            <td>{{ champion.genre || 'Unknown' }}</td>
                         </tr>
                         <tr>
-                            <th>region</th>
-                            <td>{{ champion.region }}</td>
+                            <th>Gender</th>
+                            <td>{{ champion.gender || 'Unknown' }}</td>
                         </tr>
                         <tr>
-                            <th>gender</th>
-                            <td>{{ champion.gender }}</td>
+                            <th>Region</th>
+                            <td>{{ champion.region || 'Unknown' }}</td>
                         </tr>
                         <tr>
-                            <th>attackType</th>
-                            <td>{{ champion.attackType}}</td>
+                            <th>Lane</th>
+                            <td>{{ champion.lane || 'Unknown' }}</td>
+                        </tr>
+                        <tr>
+                            <th>Release year</th>
+                            <td>{{ champion.releaseDate || 'Unknown' }}</td>
                         </tr>
                     </tbody>
                 </table>
@@ -47,9 +56,9 @@ const splash = "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/" + 
         </div>
     </div>
 </template>
+
 <style scoped>
 .card {
     height: 100%;
 }
 </style>
- 
