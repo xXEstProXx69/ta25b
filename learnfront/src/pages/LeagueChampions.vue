@@ -3,7 +3,7 @@
 import axios from 'axios';
 import { ref, onMounted, computed } from 'vue';
 import ChampionCard from '../components/ChampionCard.vue';
-import extraChampions from '../components/champions.json';
+import extraChampions from '../champions.json';
 
 const champions = ref([]);
 const search = ref('');
